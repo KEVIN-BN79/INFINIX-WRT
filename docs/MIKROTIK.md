@@ -23,3 +23,17 @@ If you run OpenWrt as a virtual machine or on another device behind the MikroTik
 - `/system/device-mode/update container=yes` plus a power cycle turned `container` on (`device-mode` reports `container: true`).
 - Not done yet: running a container. It needs an image (a rootfs tarball or a registry pull of xray/sing-box),
   which is another download, and a veth + routing design. Nothing of INFINIX WRT runs on RouterOS yet.
+
+### Update 2: xray runs in a RouterOS container (CHR 7.25.3, QEMU)
+
+Steps that worked: `veth1` (172.17.0.2/24) on bridge `dockers` (172.17.0.1/24), srcnat masquerade for
+172.17.0.0/24, `container/config registry-url=https://ghcr.io`, then a container from
+`ghcr.io/xtls/xray-core:latest` (19 layers, about 55 MB downloaded), config mounted from `/xrayconf`.
+
+- Xray 26.11.9 started inside the container and listened on 0.0.0.0:1080.
+- RouterOS pinged the container (0% loss) and a TCP probe to 172.17.0.2:1080 got an answer from xray.
+- Pitfall: with a small disk, put the pull directory (`container/config tmpdir`) on flash and the
+  extracted root on a RAM disk, otherwise "extract layer failed". The image needs about 250 MB of room.
+- **Not tested:** routing real LAN traffic through the container, and TProxy inside the container.
+  RouterOS has no TProxy, so redirecting LAN traffic would need policy routing to the container
+  (the container acting as a gateway) or a SOCKS/redirect design. INFINIX WRT's daemon was not run on RouterOS.
