@@ -1,4 +1,4 @@
-# Install on OpenWrt
+# 📦 Install on OpenWrt
 
 Tested on OpenWrt 25.12 (x86_64, `apk` package manager). You need SSH access to the router and internet on the router.
 
@@ -13,7 +13,7 @@ sha256sum -c SHA256SUMS
 scp infinixwrt-0.0.1-r1.apk luci-app-infinixwrt-0.0.1-r1.apk root@192.168.1.1:/tmp/
 ```
 
-## 2. Install
+## 📦 2. Install
 
 On the router:
 
@@ -28,7 +28,7 @@ apk add --allow-untrusted /tmp/infinixwrt-0.0.1-r1.apk /tmp/luci-app-infinixwrt-
 
 Log in to LuCI again. **Services → INFINIX WRT** appears with six tabs.
 
-## 3. First use
+## 🎯 3. First use
 
 1. **Core Update** tab: press *Check*, then install **Xray** (or sing-box). Cores are downloaded from their official GitHub releases and verified with SHA-256.
 2. **Node List** or **Node Subscribe**: add a link or a subscription URL.
@@ -47,7 +47,7 @@ Each core is 30 to 80 MB. Format a USB disk as ext4, mount it with exec (not vfa
 
 and restart: `/etc/init.d/infinixwrt restart`. Installed cores are not moved automatically; reinstall them from the Core Update tab.
 
-## config.json (all keys optional)
+## ⚙️ config.json (all keys optional)
 
 | key | default | meaning |
 |---|---|---|
@@ -74,7 +74,7 @@ make package/infinixwrt/compile package/luci-app-infinixwrt/compile
 
 Build from a Linux checkout so file permissions are kept. The `.apk` files appear in `bin/packages/<arch>/base/`.
 
-## Update and remove
+## 🔄 Update and remove
 
 ```sh
 apk add --allow-untrusted /tmp/infinixwrt-<new>.apk /tmp/luci-app-infinixwrt-<new>.apk
@@ -89,7 +89,7 @@ For a fresh x86_64 Debian/Ubuntu server (VPS), `install/infinix-wrt-install.sh`
 turns the server into OpenWrt, installs INFINIX WRT and sets up your domain
 with HTTPS (Let's Encrypt).
 
-**It erases the whole disk.** Take a provider snapshot first. Point your
+🚨 **It erases the whole disk.** Take a provider snapshot first. Point your
 domain's A record at the server before you start.
 
 ```sh

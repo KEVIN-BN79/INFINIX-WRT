@@ -1,4 +1,4 @@
-# Tools you may need (download links)
+# 🧰 Tools you may need (download links)
 
 English | [فارسی](TOOLS.fa.md)
 
@@ -26,7 +26,7 @@ You do **not** need all of them. Each guide says which one it uses.
 
 With PuTTY: put the address in *Host Name*, port 22, press *Open*, log in as `root`.
 
-## Using Git Bash (only for the MikroTik backup script)
+## 📡 Using Git Bash (only for the MikroTik backup script)
 
 Install *Git for Windows*, open the *Start menu → Git Bash*, go to the folder with the file (`cd /c/Users/you/Downloads`),
 then run `bash ix-backup.sh admin@192.168.88.1 ./my-backup`.

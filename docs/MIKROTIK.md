@@ -1,12 +1,12 @@
-# MikroTik RouterOS (experimental)
+# 📡 MikroTik RouterOS (experimental)
 
 English | [فارسی](MIKROTIK.fa.md) · OpenWrt install: [INSTALL.md](INSTALL.md)
 
-**Status: proof of concept.** The full INFINIX WRT (daemon, panel, kill switch, country bypass) runs on OpenWrt only.
+🧪 **Status: proof of concept.** The full INFINIX WRT (daemon, panel, kill switch, country bypass) runs on OpenWrt only.
 On RouterOS 7 you get a smaller feature: web traffic (TCP 80/443) from your LAN is redirected to Xray running in a
 RouterOS container.
 
-## Why it is different
+## 💡 Why it is different
 
 INFINIX WRT uses Linux `nftables` TProxy. RouterOS has no TProxy and its container shares the RouterOS kernel, so that
 design cannot run there. The RouterOS design is:
@@ -15,13 +15,13 @@ design cannot run there. The RouterOS design is:
 2. Xray has two `dokodemo-door` inbounds with `sniffing` (TLS SNI / HTTP Host). It reads the real host name and
    connects to it itself.
 
-## Requirements
+## 📋 Requirements
 
 - RouterOS 7.x with the `container` package, container mode on, and about 250 MB of free RAM
   (the image is about 55 MB to download).
 - Run `/system/device-mode/update container=yes` and power-cycle the router once.
 
-## Install
+## 📦 Install
 
 1. Upload `mikrotik/infinix-install.rsc` and `mikrotik/infinix-remove.rsc` to the router.
 2. Edit `lanIf` / `wanIf` at the top of the install file.
@@ -32,13 +32,13 @@ Remove everything: `/import infinix-remove.rsc`. The script changes NAT, one bri
 one firewall rule (`infinix-guard`) that drops traffic to the container from every interface except your LAN, so the
 container cannot become an open relay. It changes no other filter rule.
 
-## Limits
+## ⚠️ Limits
 
 - Only TCP 80/443 with a readable host name. No QUIC/UDP, no other ports, no traffic without SNI/Host.
 - No kill switch, no country bypass, no panel on RouterOS.
 - Small routers (little RAM/flash) cannot run the container.
 
-## What was tested
+## ✅ What was tested
 
 RouterOS CHR 7.25.3 (x86_64) in QEMU: the container package installed and enabled; Xray 26.11.9 pulled from
 `ghcr.io/xtls/xray-core` and started; a LAN client (an OpenWrt VM) got `200` for `https://example.com` and
@@ -49,7 +49,7 @@ a real node, IPv6.
 
 If you run OpenWrt as a VM or on another device behind the MikroTik, use the OpenWrt guide for that machine instead.
 
-## Back up and reinstall RouterOS
+## 💾 Back up and reinstall RouterOS
 
 Before you reinstall RouterOS (or the whole router), save what you need **to your own computer**:
 
@@ -66,7 +66,7 @@ with `/system/backup/load` (same model and version) or `/import ix-export.rsc`, 
 switch container mode on, and run `infinix-install.rsc`. The scripts cannot do Netinstall for you.
 
 **A server (VPS) as RouterOS CHR:** `ix-reinstall-chr.sh` replaces the OS of a Debian/Ubuntu x86_64 server with
-RouterOS CHR 7.25.3. **It erases the whole disk.** Take a provider snapshot first.
+RouterOS CHR 7.25.3. 🚨 **It erases the whole disk.** Take a provider snapshot first.
 
 ```sh
 sudo bash ix-reinstall-chr.sh --confirm-wipe /dev/vda --restore my-backup/ix-export.rsc

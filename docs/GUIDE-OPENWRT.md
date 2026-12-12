@@ -1,8 +1,8 @@
-# Step-by-step: INFINIX WRT on OpenWrt
+# 🧭 Step-by-step: INFINIX WRT on OpenWrt
 
 English | [فارسی](GUIDE-OPENWRT.fa.md) · MikroTik: [GUIDE-MIKROTIK.md](GUIDE-MIKROTIK.md) · Tools and links: [TOOLS.md](TOOLS.md)
 
-## 1. What do you have?
+## 🤔 1. What do you have?
 
 INFINIX WRT runs **on OpenWrt**. The packages are built for **x86_64** only (a PC or mini PC, a virtual machine, or a
 server). Pick your case:
@@ -18,7 +18,7 @@ You need: the device, internet on it, and a computer in the same network ([SSH c
 
 ## Case A: OpenWrt is already running
 
-**1. Open a terminal on the router.** On your computer open PowerShell (Windows) or Terminal and type:
+**1️⃣ Open a terminal on the router.** On your computer open PowerShell (Windows) or Terminal and type:
 
 ```sh
 ssh root@192.168.1.1
@@ -27,7 +27,7 @@ ssh root@192.168.1.1
 (192.168.1.1 is the OpenWrt default; use your router's address.) If this is a fresh OpenWrt, there is no password yet:
 run `passwd` and set one now.
 
-**2. Check that the router has internet:**
+**2️⃣ Check that the router has internet:**
 
 ```sh
 ping -c 2 downloads.openwrt.org
@@ -35,7 +35,7 @@ ping -c 2 downloads.openwrt.org
 
 You must see replies. If not, fix the router's internet first (*Network → Interfaces* in the web page).
 
-**3. Download the two packages and the checksum list** (links go to the latest release):
+**3️⃣ Download the two packages and the checksum list** (links go to the latest release):
 
 ```sh
 cd /tmp
@@ -47,7 +47,7 @@ sha256sum -c SHA256SUMS --ignore-missing
 
 The last command must print `OK` for both files. If it prints `FAILED`, delete the files and download again.
 
-**If `wget` hangs or times out** (GitHub can be blocked or slow on some internet connections): use Plan B. On your computer
+💡 **If `wget` hangs or times out** (GitHub can be blocked or slow on some internet connections): use Plan B. On your computer
 download the three files from the [release page](https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest) (use any way that
 works for you), then copy them to the router. In PowerShell, in the folder that holds the files:
 
@@ -58,7 +58,7 @@ scp -O infinixwrt-0.0.1-r1.apk luci-app-infinixwrt-0.0.1-r1.apk SHA256SUMS root@
 (or drag them into `/tmp` with [WinSCP](TOOLS.md)). Then continue with `cd /tmp` and the `sha256sum` line above.
 If `wget` says it cannot do HTTPS, run `apk add ca-bundle` first.
 
-**4. Install:**
+**4️⃣ Install:**
 
 ```sh
 apk add --allow-untrusted ./infinixwrt-0.0.1-r1.apk ./luci-app-infinixwrt-0.0.1-r1.apk
@@ -70,10 +70,10 @@ apk add --allow-untrusted ./infinixwrt-0.0.1-r1.apk ./luci-app-infinixwrt-0.0.1-
 `--allow-untrusted` is needed because the packages are not signed by the OpenWrt project (you checked the hashes in step 3).
 `apk` downloads the dependencies (`kmod-nft-tproxy`, `ip-full`, `curl`) by itself.
 
-**5. Open the panel.** In a browser go to `http://192.168.1.1`, log in as `root`. If you were already logged in, log out and in again.
+**5️⃣ Open the panel.** In a browser go to `http://192.168.1.1`, log in as `root`. If you were already logged in, log out and in again.
 Menu **Services → INFINIX WRT**. (Panel language: the *Language* box at the top right: English, فارسی, 中文.)
 
-**6. First use** (the tabs, left to right):
+**6️⃣ First use** (the tabs, left to right):
 
 1. **Core Update** → press *Check* → install **Xray**. (The core is downloaded from its official GitHub release and verified.)
 2. **Node List** or **Node Subscribe** → paste a `vless://`, `vmess://`, `trojan://` or `ss://` link, or a subscription URL.
@@ -82,7 +82,7 @@ Menu **Services → INFINIX WRT**. (Panel language: the *Language* box at the to
 5. Optional: **Auto Switch** tab: country bypass (Iran / China go direct), *Kill switch* (on by default),
    *Strict mode*. Automatic and manual switching are **off until you turn them on** there.
 
-**The kill switch is on by default.** If the proxy stops, devices behind the router lose internet instead of leaking your
+🛑 **The kill switch is on by default.** If the proxy stops, devices behind the router lose internet instead of leaking your
 real address. Press **Stop** on *Basic Settings* to give internet back.
 
 ## Case B: install OpenWrt on an x86_64 PC first
@@ -100,7 +100,7 @@ real address. Press **Stop** on *Basic Settings* to give internet back.
 For a rented Debian/Ubuntu server (x86_64). The script turns it into OpenWrt, installs INFINIX WRT and gets an HTTPS
 certificate for your domain.
 
-**It erases the entire disk of the server.** Do this only on a server you can lose.
+🚨 **It erases the entire disk of the server.** Do this only on a server you can lose.
 
 1. In the hosting panel take a **snapshot** (backup) of the server.
 2. At your domain registrar create an **A record**: `panel.example.com` → the server's IP address. Wait a few minutes.
@@ -120,7 +120,7 @@ sudo bash infinix-wrt-install.sh --domain panel.example.com --email you@example.
 Details and limits: [INSTALL.md](INSTALL.md#one-command-server-installer-replaces-the-whole-os). It was tested on a VM image;
 the final disk write was not tested on a real server.
 
-## Problems
+## 🛠️ Problems
 
 | Problem | What to do |
 |---|---|
@@ -132,7 +132,7 @@ the final disk write was not tested on a real server.
 | Internet is gone after the proxy stops | That is the kill switch. *Basic Settings → Stop*, or turn off *Strict mode*. |
 | Less than 128 MB RAM | It does not fit: 64 MB ran out of memory in our test. |
 
-## Update and remove
+## 🔄 Update and remove
 
 ```sh
 apk del luci-app-infinixwrt infinixwrt          # remove (your nodes in /etc/infinixwrt stay)

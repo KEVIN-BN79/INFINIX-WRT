@@ -1,8 +1,8 @@
-# Step-by-step: INFINIX WRT on MikroTik (experimental)
+# 🧭 Step-by-step: INFINIX WRT on MikroTik (experimental)
 
 English | [فارسی](GUIDE-MIKROTIK.fa.md) · OpenWrt: [GUIDE-OPENWRT.md](GUIDE-OPENWRT.md) · Tools and links: [TOOLS.md](TOOLS.md)
 
-## 1. Read this first
+## 📖 1. Read this first
 
 - This is a **smaller, experimental** version. It sends **web traffic (TCP 80 and 443)** of your LAN through Xray running in a
   RouterOS *container*. There is **no kill switch, no country bypass, no panel** on MikroTik (those are OpenWrt-only).
@@ -13,7 +13,7 @@ English | [فارسی](GUIDE-MIKROTIK.fa.md) · OpenWrt: [GUIDE-OPENWRT.md](GUID
 
 If you want the full version, put OpenWrt on a small x86 PC or a VM behind the MikroTik: [GUIDE-OPENWRT.md](GUIDE-OPENWRT.md).
 
-## 2. Before you start
+## 🧭 2. Before you start
 
 1. Update RouterOS to 7.x if needed (*System → Packages → Check for updates*).
 2. **Set a password for `admin`** (*System → Password*). A new router has none.
@@ -22,7 +22,7 @@ If you want the full version, put OpenWrt on a small x86 PC or a VM behind the M
 5. Find your **LAN interface** (the one your devices use, often `bridge` or `ether2`) and your **WAN interface**
    (the one with internet, often `ether1`): *Interfaces* list. Write the names down.
 
-## 3. Install the container package
+## 📦 3. Install the container package
 
 1. Check *System → Resource*: note the **Architecture** (`x86` / `arm64`) and the exact **Version**.
 2. Download the matching package from MikroTik (replace the version if yours differs): 
@@ -43,7 +43,7 @@ If you want the full version, put OpenWrt on a small x86 PC or a VM behind the M
    Afterwards `/system/device-mode/print` must show `container: yes`.
    More: [MikroTik container manual](https://help.mikrotik.com/docs/spaces/ROS/pages/84901929/Container).
 
-## 4. Install INFINIX
+## ⚙️ 4. Install INFINIX
 
 1. Download these two files to your computer (right-click, *Save link as*):
    [infinix-install.rsc](https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/infinix-install.rsc) and [infinix-remove.rsc](https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/infinix-remove.rsc)
@@ -66,7 +66,7 @@ If you want the full version, put OpenWrt on a small x86 PC or a VM behind the M
    You can run it again safely.
 5. Check: *Container* menu shows `xray` as **running**.
 
-## 5. Use your own node
+## 🔑 5. Use your own node
 
 The script starts Xray with a **direct** (no proxy) outbound, which only proves that the redirect works. To use your node:
 
@@ -90,7 +90,7 @@ The script starts Xray with a **direct** (no proxy) outbound, which only proves 
 
 `config.json` contains your node secrets: do not share it.
 
-## 6. Back up, reinstall, remove
+## 💾 6. Back up, reinstall, remove
 
 **Back up to your own computer** (before any reinstall). On Windows use *Git Bash* ([TOOLS.md](TOOLS.md)); download
 [ix-backup.sh](https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/ix-backup.sh) first:
@@ -116,7 +116,7 @@ It asks for a password to encrypt the backup (remember it) and saves the backup,
 
 **Remove INFINIX:** upload `infinix-remove.rsc`, then `/import infinix-remove.rsc`.
 
-## Problems
+## 🛠️ Problems
 
 | Problem | What to do |
 |---|---|

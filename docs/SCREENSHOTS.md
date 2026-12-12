@@ -1,4 +1,4 @@
-# Screenshots / عکس‌های پنل / 截图
+# 📸 Screenshots / عکس‌های پنل / 截图
 
 Every tab of the panel in all three languages. Node names in the pictures are demo data.
 
