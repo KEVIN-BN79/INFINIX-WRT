@@ -2,28 +2,28 @@
 
 # 📡 میکروتیک RouterOS (آزمایشی)
 
-[English](MIKROTIK.md) | فارسی · نصب روی OpenWrt: [INSTALL.fa.md](INSTALL.fa.md)
+‏[English](MIKROTIK.md) | فارسی · نصب روی OpenWrt: [INSTALL.fa.md](INSTALL.fa.md)
 
 🧪 **وضعیت: نمونهٔ آزمایشی (PoC).** نسخهٔ کامل INFINIX WRT (دیمون، پنل، کیل‌سوییچ، کشور مستقیم) فقط روی OpenWrt کار می‌کند.
 روی RouterOS 7 قابلیت کوچک‌تری دارید: ترافیک وب (TCP 80 و 443) شبکهٔ LAN به Xray داخل یک کانتینر RouterOS هدایت می‌شود.
 
 ## 💡 چرا فرق دارد
 
-INFINIX WRT از TProxy در `nftables` لینوکس استفاده می‌کند. RouterOS تی‌پروکسی ندارد و کانتینرش هسته‌ٔ RouterOS را مشترک است، پس آن طراحی اینجا اجرا نمی‌شود. طراحی RouterOS:
+‏INFINIX WRT از TProxy در `nftables` لینوکس استفاده می‌کند. RouterOS تی‌پروکسی ندارد و کانتینرش هسته‌ٔ RouterOS را مشترک است، پس آن طراحی اینجا اجرا نمی‌شود. طراحی RouterOS:
 
-1. `dst-nat` ترافیک TCP 443 شبکهٔ LAN را به کانتینر (`172.31.77.2:12443`) و TCP 80 را به `:12080` می‌فرستد.
-2. Xray دو ورودی `dokodemo-door` با `sniffing` (SNI در TLS یا Host در HTTP) دارد، نام واقعی سایت را می‌خواند و خودش وصل می‌شود.
+1. ‏`dst-nat` ترافیک TCP 443 شبکهٔ LAN را به کانتینر (`172.31.77.2:12443`) و TCP 80 را به `:12080` می‌فرستد.
+2. ‏Xray دو ورودی `dokodemo-door` با `sniffing` (SNI در TLS یا Host در HTTP) دارد، نام واقعی سایت را می‌خواند و خودش وصل می‌شود.
 
 ## 📋 پیش‌نیازها
 
-- RouterOS 7.x با پکیج `container`، فعال‌بودن container mode و حدود ۲۵۰ مگابایت رم آزاد (دانلود ایمیج حدود ۵۵ مگابایت).
+- ‏RouterOS 7.x با پکیج `container`، فعال‌بودن container mode و حدود ۲۵۰ مگابایت رم آزاد (دانلود ایمیج حدود ۵۵ مگابایت).
 - یک بار `/system/device-mode/update container=yes` را بزنید و روتر را خاموش و روشن کنید.
 
 ## 📦 نصب
 
 1. فایل‌های `mikrotik/infinix-install.rsc` و `mikrotik/infinix-remove.rsc` را روی روتر آپلود کنید.
 2. مقادیر `lanIf` و `wanIf` بالای فایل نصب را اصلاح کنید.
-3. `/import infinix-install.rsc` (اجرای دوباره بی‌خطر است).
+3. ‏`/import infinix-install.rsc` (اجرای دوباره بی‌خطر است).
 4. فایل `infinix/config.json` را ویرایش کنید: خروجی `freedom` (مستقیم) را با نود خودتان عوض کنید و کانتینر را ری‌استارت کنید.
 
 حذف کامل: `/import infinix-remove.rsc`. اسکریپت NAT، یک bridge، یک veth و یک کانتینر را تغییر می‌دهد و یک قانون فایروال (`infinix-guard`) اضافه می‌کند که ترافیک به کانتینر را از هر اینترفیسی جز LAN شما می‌بندد تا کانتینر به رله‌ٔ باز تبدیل نشود. قانون filter دیگری را تغییر نمی‌دهد.
@@ -36,7 +36,7 @@ INFINIX WRT از TProxy در `nftables` لینوکس استفاده می‌کن�
 
 ## ✅ چه چیزی تست شد
 
-RouterOS CHR 7.25.3 (x86_64) در QEMU: پکیج container نصب و فعال شد، Xray 26.11.9 از `ghcr.io/xtls/xray-core` دانلود و اجرا شد، یک کلاینت LAN (یک VM با OpenWrt) از مسیر ریدایرکت به `https://example.com` و `http://example.com` کد 200 گرفت و لاگ Xray عبارت `sniffed domain: example.com` را نشان داد. اسکریپت نصب روی CHR تازه دو بار اجرا شد و اسکریپت حذف همه‌چیز را پاک کرد.
+‏RouterOS CHR 7.25.3 (x86_64) در QEMU: پکیج container نصب و فعال شد، Xray 26.11.9 از `ghcr.io/xtls/xray-core` دانلود و اجرا شد، یک کلاینت LAN (یک VM با OpenWrt) از مسیر ریدایرکت به `https://example.com` و `http://example.com` کد 200 گرفت و لاگ Xray عبارت `sniffed domain: example.com` را نشان داد. اسکریپت نصب روی CHR تازه دو بار اجرا شد و اسکریپت حذف همه‌چیز را پاک کرد.
 با خروجی پیش‌فرض `freedom` فقط مسیر ریدایرکت ثابت شده، نه عبور از نود پروکسی. تست‌نشده: سخت‌افزار واقعی، نود واقعی، IPv6.
 
 اگر OpenWrt را به‌صورت VM یا روی دستگاه دیگری پشت میکروتیک اجرا می‌کنید، راهنمای OpenWrt را برای همان دستگاه دنبال کنید.
@@ -67,7 +67,7 @@ sudo bash ix-reinstall-chr.sh --confirm-wipe /dev/vda --restore my-backup/ix-exp
 
 </div>
 
-- `--confirm-wipe` باید دقیقاً دیسک سیستمی تشخیص‌داده‌شده باشد. `--restore` اختیاری است: آن اسکریپت در اولین بوت اجرا می‌شود.
+- ‏`--confirm-wipe` باید دقیقاً دیسک سیستمی تشخیص‌داده‌شده باشد. `--restore` اختیاری است: آن اسکریپت در اولین بوت اجرا می‌شود.
 - ایمیج با SHA-256 ثابت چک می‌شود. رمز admin تصادفی است و فقط یک بار چاپ می‌شود؛ telnet، ftp، وب ساده، API و neighbour discovery خاموش می‌شوند. CHR رایگان تا زمان تهیهٔ لایسنس به ۱ مگابیت بر ثانیه محدود است.
 - در VM با ۱۲۸ مگابایت رم تست شد: بوت شد، دیسک به ۱ گیگابایت رسید، رمز خالی رد شد و اسکریپت بازیابی اجرا شد. نوشتن روی دیسک واقعی (مرحلهٔ آخر) تست نشده.
 

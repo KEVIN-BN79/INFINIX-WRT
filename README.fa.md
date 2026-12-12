@@ -1,10 +1,10 @@
 <div dir="rtl">
 
-# 🛡️ INFINIX WRT
+# ‏🛡️ INFINIX WRT
 
 مرکز کنترل پروکسی برای روترهای OpenWrt. یک دیمون کوچک (`infinixwrtd`) کار اصلی را انجام می‌دهد و پنل LuCI آن را کنترل می‌کند. همهٔ دستگاه‌های شبکهٔ شما از نود انتخابی عبور می‌کنند و با کیل‌سوییچ، هنگام قطع اتصال هیچ ترافیکی مستقیم نمی‌رود.
 
-[English](README.md) | فارسی
+‏[English](README.md) | فارسی
 
 ![تنظیمات پایه](screenshots/fa-01-basic-settings.png)
 
@@ -36,7 +36,7 @@
 
 راهنمای حالت خودتان را باز کنید. هر کدام همهٔ دانلودها، ابزارها و دستورها را با مشکلات رایج می‌گوید:
 
-1. **OpenWrt** (نسخهٔ کامل): [راهنمای قدم‌به‌قدم](docs/GUIDE-OPENWRT.fa.md) · [English](docs/GUIDE-OPENWRT.md)
+1. ‏**OpenWrt** (نسخهٔ کامل): [راهنمای قدم‌به‌قدم](docs/GUIDE-OPENWRT.fa.md) · [English](docs/GUIDE-OPENWRT.md)
 2. **میکروتیک RouterOS** (آزمایشی، فقط ترافیک وب): [راهنمای قدم‌به‌قدم](docs/GUIDE-MIKROTIK.fa.md) · [English](docs/GUIDE-MIKROTIK.md)
 3. برنامه‌هایی که ممکن است لازم شوند (SSH، Winbox، Netinstall، Rufus، ...) با لینک دانلود: [docs/TOOLS.fa.md](docs/TOOLS.fa.md) · [English](docs/TOOLS.md)
 

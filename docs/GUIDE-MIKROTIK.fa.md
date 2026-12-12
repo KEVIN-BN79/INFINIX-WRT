@@ -2,7 +2,7 @@
 
 # 🧭 قدم‌به‌قدم: INFINIX WRT روی میکروتیک (آزمایشی)
 
-[English](GUIDE-MIKROTIK.md) | فارسی · OpenWrt: [GUIDE-OPENWRT.fa.md](GUIDE-OPENWRT.fa.md) · ابزارها و لینک‌ها: [TOOLS.fa.md](TOOLS.fa.md)
+‏[English](GUIDE-MIKROTIK.md) | فارسی · OpenWrt: [GUIDE-OPENWRT.fa.md](GUIDE-OPENWRT.fa.md) · ابزارها و لینک‌ها: [TOOLS.fa.md](TOOLS.fa.md)
 
 ## 📖 ۱. اول این را بخوانید
 
@@ -18,20 +18,20 @@
 1. اگر لازم است RouterOS را به 7.x ارتقا دهید (*System ← Packages ← Check for updates*).
 2. **برای `admin` رمز بگذارید** (*System ← Password*). روتر نو رمز ندارد.
 3. از روتر نسخهٔ پشتیبان بگیرید. سریع: در Winbox *Files ← Backup*، یا اسکریپت ما (پایین، «پشتیبان‌گیری»).
-4. [Winbox](https://mikrotik.com/download) را روی کامپیوتر نصب کنید ([طرز استفاده](TOOLS.fa.md#استفاده-از-winbox-میکروتیک)).
+4. ‏[Winbox](https://mikrotik.com/download) را روی کامپیوتر نصب کنید ([طرز استفاده](TOOLS.fa.md#استفاده-از-winbox-میکروتیک)).
 5. **اینترفیس LAN** (همان که دستگاه‌های شما استفاده می‌کنند، معمولاً `bridge` یا `ether2`) و **اینترفیس WAN** (اینترنت‌دار، معمولاً `ether1`) را در لیست *Interfaces* پیدا کنید و اسم‌ها را یادداشت کنید.
 
 ## 📦 ۳. نصب بستهٔ container
 
 1. در *System ← Resource* مقدار **Architecture** (`x86` یا `arm64`) و **Version** دقیق را ببینید.
 2. بستهٔ مناسب را از میکروتیک دانلود کنید (اگر نسخهٔ شما فرق دارد عددش را عوض کنید):
-   [container، x86](https://download.mikrotik.com/routeros/7.25.3/container-7.25.3.npk) ·
-   [container، arm64](https://download.mikrotik.com/routeros/7.25.3/container-7.25.3-arm64.npk) ·
+‏   [container، x86](https://download.mikrotik.com/routeros/7.25.3/container-7.25.3.npk) ·
+‏   [container، arm64](https://download.mikrotik.com/routeros/7.25.3/container-7.25.3-arm64.npk) ·
    نسخه‌ها و پردازنده‌های دیگر: [mikrotik.com/download](https://mikrotik.com/download) ← *Extra packages*.
    **نسخهٔ بسته باید دقیقاً برابر نسخهٔ RouterOS شما باشد.**
 3. در Winbox منوی *Files* را باز کنید و فایل `.npk` را داخل پنجره بکشید.
-4. *System ← Reboot*. بعد از ریبوت در *System ← Packages* باید **container** دیده شود.
-5. container mode را روشن کنید. در *New Terminal* بنویسید:
+4. ‏*System ← Reboot*. بعد از ریبوت در *System ← Packages* باید **container** دیده شود.
+5. ‏container mode را روشن کنید. در *New Terminal* بنویسید:
 
    ```
    /system/device-mode/update container=yes
@@ -42,9 +42,9 @@
 ## ⚙️ ۴. نصب INFINIX
 
 1. این دو فایل را روی کامپیوتر دانلود کنید (راست‌کلیک ← *Save link as*):
-   [infinix-install.rsc](https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/infinix-install.rsc) و [infinix-remove.rsc](https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/infinix-remove.rsc)
+‏   [infinix-install.rsc](https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/infinix-install.rsc) و [infinix-remove.rsc](https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/infinix-remove.rsc)
    (همه‌چیز در [صفحهٔ ریلیز](https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest) هم هست).
-2. `infinix-install.rsc` را با Notepad باز کنید. بالای فایل دو اسم را با اسم‌های خودتان عوض کنید:
+2. ‏`infinix-install.rsc` را با Notepad باز کنید. بالای فایل دو اسم را با اسم‌های خودتان عوض کنید:
 
    ```
    :local lanIf "ether2"      # اینترفیس LAN شما
@@ -82,7 +82,7 @@
 3. کانتینر را ری‌استارت کنید: منوی *Container* ← `xray` را انتخاب کنید ← *Stop* و بعد *Start*.
 4. روی یک دستگاه LAN سایت «IP من چیست» را باز کنید: باید کشور نود را نشان دهد.
 
-`config.json` اطلاعات محرمانهٔ نود شماست؛ آن را به کسی ندهید.
+‏`config.json` اطلاعات محرمانهٔ نود شماست؛ آن را به کسی ندهید.
 
 ## 💾 ۶. پشتیبان‌گیری، نصب مجدد، حذف
 

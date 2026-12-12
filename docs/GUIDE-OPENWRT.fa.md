@@ -2,11 +2,11 @@
 
 # 🧭 قدم‌به‌قدم: INFINIX WRT روی OpenWrt
 
-[English](GUIDE-OPENWRT.md) | فارسی · میکروتیک: [GUIDE-MIKROTIK.fa.md](GUIDE-MIKROTIK.fa.md) · ابزارها و لینک‌ها: [TOOLS.fa.md](TOOLS.fa.md)
+‏[English](GUIDE-OPENWRT.md) | فارسی · میکروتیک: [GUIDE-MIKROTIK.fa.md](GUIDE-MIKROTIK.fa.md) · ابزارها و لینک‌ها: [TOOLS.fa.md](TOOLS.fa.md)
 
 ## 🤔 ۱. شما چه دارید؟
 
-INFINIX WRT **روی OpenWrt** اجرا می‌شود. بسته‌ها فقط برای **x86_64** ساخته شده‌اند (PC یا مینی‌PC، ماشین مجازی یا سرور). حالت خود را پیدا کنید:
+‏INFINIX WRT **روی OpenWrt** اجرا می‌شود. بسته‌ها فقط برای **x86_64** ساخته شده‌اند (PC یا مینی‌PC، ماشین مجازی یا سرور). حالت خود را پیدا کنید:
 
 | وضعیت شما | بروید به |
 |---|---|
@@ -84,15 +84,15 @@ apk add --allow-untrusted ./infinixwrt-0.0.1-r1.apk ./luci-app-infinixwrt-0.0.1-
 
 </div>
 
-`--allow-untrusted` لازم است چون بسته‌ها امضای پروژهٔ OpenWrt را ندارند (هش‌ها را در مرحلهٔ ۳ چک کردید). `apk` وابستگی‌ها (`kmod-nft-tproxy`، `ip-full`، `curl`) را خودش دانلود می‌کند.
+‏`--allow-untrusted` لازم است چون بسته‌ها امضای پروژهٔ OpenWrt را ندارند (هش‌ها را در مرحلهٔ ۳ چک کردید). `apk` وابستگی‌ها (`kmod-nft-tproxy`، `ip-full`، `curl`) را خودش دانلود می‌کند.
 
 **5️⃣ پنل را باز کنید.** در مرورگر بروید به `http://192.168.1.1` و با `root` وارد شوید (اگر از قبل وارد بودید، خارج و دوباره وارد شوید). منوی **Services ← INFINIX WRT**. (زبان پنل: کادر *Language* بالا سمت راست: English، فارسی، 中文.)
 
 **6️⃣ اولین استفاده** (تب‌ها از چپ به راست):
 
-1. **Core Update** ← *Check* را بزنید ← **Xray** را نصب کنید. (هسته از ریلیز رسمی GitHub دانلود و بررسی می‌شود.)
-2. **Node List** یا **Node Subscribe** ← لینک `vless://`، `vmess://`، `trojan://` یا `ss://` یا آدرس اشتراک را پیست کنید.
-3. **Basic Settings** ← **Start**. وضعیت باید *RUNNING* شود.
+1. ‏**Core Update** ← *Check* را بزنید ← **Xray** را نصب کنید. (هسته از ریلیز رسمی GitHub دانلود و بررسی می‌شود.)
+2. ‏**Node List** یا **Node Subscribe** ← لینک `vless://`، `vmess://`، `trojan://` یا `ss://` یا آدرس اشتراک را پیست کنید.
+3. ‏**Basic Settings** ← **Start**. وضعیت باید *RUNNING* شود.
 4. روی گوشی یا PC متصل به همین روتر یک سایت «IP من چیست» باز کنید: باید کشور نود را نشان بدهد.
 5. اختیاری: تب **Auto Switch**: کشور مستقیم (ایران / چین مستقیم بروند)، *Kill switch* (پیش‌فرض روشن)، *Strict mode*. سوییچ خودکار و دستی **تا وقتی آنجا روشن نکنید خاموش‌اند**.
 
@@ -103,7 +103,7 @@ apk add --allow-untrusted ./infinixwrt-0.0.1-r1.apk ./luci-app-infinixwrt-0.0.1-
 1. ایمیج **`openwrt-25.12.6-x86-64-generic-ext4-combined.img.gz`** (PC با BIOS معمولی) یا فایلی که **`-efi`** در نامش دارد (PC با UEFI) را از [downloads.openwrt.org](https://downloads.openwrt.org/releases/25.12.6/targets/x86/64/) دانلود کنید.
 2. فایل `.gz` را با [7-Zip](https://www.7-zip.org/download.html) باز کنید؛ یک فایل `.img` می‌گیرید.
 3. با [Rufus](https://rufus.ie) روی فلش بنویسید (فایل `.img` را انتخاب کنید، حالت *DD Image*). **فلش پاک می‌شود.**
-4. PC را از فلش بوت کنید. OpenWrt از فلش اجرا می‌شود (یا روی دیسک PC کپی‌اش کنید: [راهنمای OpenWrt](https://openwrt.org/docs/guide-quick-start/start)).
+4. ‏PC را از فلش بوت کنید. OpenWrt از فلش اجرا می‌شود (یا روی دیسک PC کپی‌اش کنید: [راهنمای OpenWrt](https://openwrt.org/docs/guide-quick-start/start)).
 5. اولین پورت شبکهٔ PC را به شبکه‌تان وصل کنید و به OpenWrt اینترنت بدهید؛ آدرس LAN آن 192.168.1.1 است. بعد حالت A.
 
 ## حالت C: VPS با یک دستور (کل سیستم را عوض می‌کند)
