@@ -30,10 +30,15 @@
 | OpenWrt روی سرور تازه (سیستم‌عامل را عوض می‌کند) | `infinix-wrt-install.sh` |
 | میکروتیک RouterOS (آزمایشی) | `infinix-install.rsc`، `infinix-remove.rsc`، `ix-backup.sh`، `ix-reinstall-chr.sh` (یا `infinix-mikrotik-*.zip`) |
 
-## نصب
+## نصب: از اینجا شروع کنید
 
-1. **OpenWrt** (نسخهٔ کامل): [فارسی](docs/INSTALL.fa.md) · [English](docs/INSTALL.md)
-2. **میکروتیک RouterOS** (آزمایشی، فقط ترافیک وب): [فارسی](docs/MIKROTIK.fa.md) · [English](docs/MIKROTIK.md)
+راهنمای حالت خودتان را باز کنید. هر کدام همهٔ دانلودها، ابزارها و دستورها را با مشکلات رایج می‌گوید:
+
+1. **OpenWrt** (نسخهٔ کامل): [راهنمای قدم‌به‌قدم](docs/GUIDE-OPENWRT.fa.md) · [English](docs/GUIDE-OPENWRT.md)
+2. **میکروتیک RouterOS** (آزمایشی، فقط ترافیک وب): [راهنمای قدم‌به‌قدم](docs/GUIDE-MIKROTIK.fa.md) · [English](docs/GUIDE-MIKROTIK.md)
+3. برنامه‌هایی که ممکن است لازم شوند (SSH، Winbox، Netinstall، Rufus، ...) با لینک دانلود: [docs/TOOLS.fa.md](docs/TOOLS.fa.md) · [English](docs/TOOLS.md)
+
+مرجع: [INSTALL.fa.md](docs/INSTALL.fa.md)، [MIKROTIK.fa.md](docs/MIKROTIK.fa.md).
 
 شروع سریع روی OpenWrt (با SSH به روتر):
 

@@ -40,10 +40,15 @@ All files are on the [latest release](https://github.com/KEVIN-BN79/INFINIX-WRT/
 | OpenWrt on a fresh server (replaces the OS) | `infinix-wrt-install.sh` |
 | MikroTik RouterOS (experimental) | `infinix-install.rsc`, `infinix-remove.rsc`, `ix-backup.sh`, `ix-reinstall-chr.sh` (or `infinix-mikrotik-*.zip`) |
 
-## Install
+## Install: start here
 
-1. **OpenWrt** (full version): [English](docs/INSTALL.md) · [فارسی](docs/INSTALL.fa.md)
-2. **MikroTik RouterOS** (experimental, web traffic only): [English](docs/MIKROTIK.md) · [فارسی](docs/MIKROTIK.fa.md)
+Pick the guide for your case. Each one lists every download, every tool and every command, with the problems people hit:
+
+1. **OpenWrt** (full version): [step-by-step guide](docs/GUIDE-OPENWRT.md) · [فارسی](docs/GUIDE-OPENWRT.fa.md)
+2. **MikroTik RouterOS** (experimental, web traffic only): [step-by-step guide](docs/GUIDE-MIKROTIK.md) · [فارسی](docs/GUIDE-MIKROTIK.fa.md)
+3. Programs you may need (SSH client, Winbox, Netinstall, Rufus, ...) with download links: [docs/TOOLS.md](docs/TOOLS.md) · [فارسی](docs/TOOLS.fa.md)
+
+Reference: [INSTALL.md](docs/INSTALL.md), [MIKROTIK.md](docs/MIKROTIK.md).
 
 Quick start on OpenWrt (SSH to the router):
 
