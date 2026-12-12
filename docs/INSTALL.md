@@ -80,3 +80,29 @@ apk del luci-app-infinixwrt infinixwrt
 ```
 
 Your nodes and settings in `/etc/infinixwrt` are kept when you update.
+
+## One-command server installer (replaces the whole OS)
+
+For a fresh x86_64 Debian/Ubuntu server (VPS), `install/infinix-wrt-install.sh`
+turns the server into OpenWrt, installs INFINIX WRT and sets up your domain
+with HTTPS (Let's Encrypt).
+
+**It erases the whole disk.** Take a provider snapshot first. Point your
+domain's A record at the server before you start.
+
+```sh
+curl -fsSLO https://raw.githubusercontent.com/KEVIN-BN79/INFINIX-WRT/main/install/infinix-wrt-install.sh
+sudo bash infinix-wrt-install.sh --domain panel.example.com --email you@example.com --confirm-wipe /dev/vda
+```
+
+- `--confirm-wipe` must be the system disk the script detects (it refuses otherwise).
+- Downloads are checked: the OpenWrt image against the official `sha256sums`,
+  the INFINIX WRT packages against hashes pinned in the script.
+- It opens TCP 22, 80 and 443 (also in `ufw`/`iptables` on the old OS). A firewall at
+  your hosting provider must allow them too.
+- Your `/root/.ssh/authorized_keys` is kept; with a key present SSH password login is off.
+  A random root password is printed once for the web panel. Save it.
+- After the reboot, wait about 5 minutes. The first boot installs packages and
+  requests the certificate; until it succeeds the panel uses a self-signed one.
+  Then open `https://your-domain`. Progress: `/root/infinix-install.log`.
+- Limits: the root disk is 2 GiB; IPv4 only; tested on a VM image, not yet on a real VPS.
