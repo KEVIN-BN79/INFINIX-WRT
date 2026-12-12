@@ -16,3 +16,10 @@ If you run OpenWrt as a virtual machine or on another device behind the MikroTik
   interface for a container, which is why the OpenWrt package does not apply.
 - Result: INFINIX WRT was **not** installed on RouterOS. Support needs the container design above
   and a second round of tests with the `container` package.
+
+### Update: container package
+
+- `container-7.25.3.npk` (1.1 MB, official MikroTik download) was installed and the package shows up.
+- `/system/device-mode/update container=yes` plus a power cycle turned `container` on (`device-mode` reports `container: true`).
+- Not done yet: running a container. It needs an image (a rootfs tarball or a registry pull of xray/sing-box),
+  which is another download, and a veth + routing design. Nothing of INFINIX WRT runs on RouterOS yet.
