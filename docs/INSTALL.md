@@ -10,7 +10,7 @@ The two files are in [`release/`](../release). Check them against `SHA256SUMS`, 
 
 ```sh
 sha256sum -c SHA256SUMS
-scp infinixwrt-0.0.1-r1.apk luci-app-infinixwrt-0.0.1-r1.apk root@192.168.1.1:/tmp/
+scp infinixwrt-0.0.3-r1.apk luci-app-infinixwrt-0.0.3-r1.apk root@192.168.1.1:/tmp/
 ```
 
 ## 📦 2. Install
@@ -18,7 +18,7 @@ scp infinixwrt-0.0.1-r1.apk luci-app-infinixwrt-0.0.1-r1.apk root@192.168.1.1:/t
 On the router:
 
 ```sh
-apk add --allow-untrusted /tmp/infinixwrt-0.0.1-r1.apk /tmp/luci-app-infinixwrt-0.0.1-r1.apk
+apk add --allow-untrusted /tmp/infinixwrt-0.0.3-r1.apk /tmp/luci-app-infinixwrt-0.0.3-r1.apk
 /etc/init.d/infinixwrt enable
 /etc/init.d/infinixwrt start
 /etc/init.d/rpcd restart

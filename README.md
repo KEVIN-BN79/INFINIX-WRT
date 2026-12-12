@@ -15,6 +15,7 @@ English | [فارسی](README.fa.md)
 - 🔀 **Test and switch**: test all nodes, switch by hand, or let the panel switch automatically to your fallback node or the node with the lowest delay. Both are **off until an administrator turns them on**.
 - 🛑 **Kill switch**: if the proxy stops, a node fails, or a switch is in progress, LAN traffic is dropped instead of leaving directly. The block is armed *before* every change. **Strict mode** keeps it armed after Stop and after a restart.
 - 🌍 **Direct country**: send Iran or China addresses (and your local network) directly, everything else through the proxy.
+- 🚦 **Status cards and connectivity check**: TCP, UDP, DNS and kill-switch state, plus a one-click ping to Google, GitHub, Instagram and Baidu, measured directly (before connecting) and through the proxy (after).
 - 📊 **Live traffic**: upload and download speed and totals on the first page.
 - 🧠 **Cores**: Xray and sing-box. Check for a new version, confirm, install, restart. Go back to any older version. Automatic core updates exist but are **off by default**.
 - 📝 **Logs**: download, clear, or clear automatically at the start of every month (off by default).
@@ -54,9 +55,9 @@ Reference: [INSTALL.md](docs/INSTALL.md), [MIKROTIK.md](docs/MIKROTIK.md).
 
 ```sh
 cd /tmp
-wget https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/infinixwrt-0.0.1-r1.apk https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/luci-app-infinixwrt-0.0.1-r1.apk https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/SHA256SUMS
+wget https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/infinixwrt-0.0.3-r1.apk https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/luci-app-infinixwrt-0.0.3-r1.apk https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/SHA256SUMS
 sha256sum -c SHA256SUMS --ignore-missing
-apk add --allow-untrusted ./infinixwrt-0.0.1-r1.apk ./luci-app-infinixwrt-0.0.1-r1.apk
+apk add --allow-untrusted ./infinixwrt-0.0.3-r1.apk ./luci-app-infinixwrt-0.0.3-r1.apk
 /etc/init.d/infinixwrt enable && /etc/init.d/infinixwrt start && /etc/init.d/rpcd restart
 ```
 
@@ -76,3 +77,7 @@ apk add --allow-untrusted ./infinixwrt-0.0.1-r1.apk ./luci-app-infinixwrt-0.0.1-
 - Only an x86_64 build is published so far; other CPUs need a build with the OpenWrt SDK (see the install guide).
 
 All tabs in all three languages: [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md)
+
+## 🔤 Fonts
+
+The Persian panel uses [Vazirmatn](https://github.com/rastikerdar/vazirmatn) (SIL Open Font License 1.1), bundled in the panel package.

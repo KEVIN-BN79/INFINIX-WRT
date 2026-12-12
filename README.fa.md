@@ -15,6 +15,7 @@
 - 🔀 **تست و سوییچ:** تست همهٔ نودها، سوییچ دستی، یا سوییچ خودکار به نود مشخص‌شده یا نود با کمترین تأخیر. هر دو تا **وقتی ادمین روشن نکند خاموش‌اند**.
 - 🛑 **کیل‌سوییچ:** اگر پروکسی قطع شود، نودی خراب شود یا سوییچ در جریان باشد، ترافیک LAN مسدود می‌شود و مستقیم خارج نمی‌شود. مسدودسازی *قبل از* هر تغییر فعال می‌شود. **حالت سخت‌گیرانه** بعد از توقف و ری‌استارت هم مسدودسازی را نگه می‌دارد.
 - 🌍 **کشور مستقیم:** آدرس‌های ایران یا چین (و شبکهٔ داخلی) مستقیم می‌روند، بقیه از پروکسی.
+- 🚦 **کارت‌های وضعیت و تست اتصال:** وضعیت TCP و UDP و DNS و کیل‌سوییچ، به‌علاوهٔ پینگ یک‌کلیکی به گوگل، گیت‌هاب، اینستاگرام و بایدو، هم مستقیم (قبل از اتصال) و هم از طریق پروکسی (بعد از اتصال).
 - 📊 **ترافیک زنده:** سرعت و مجموع آپلود و دانلود در صفحهٔ اول.
 - 🧠 **هسته‌ها:** Xray و sing-box. بررسی نسخهٔ جدید، تأیید، نصب و ری‌استارت. بازگشت به نسخه‌های قدیمی. به‌روزرسانی خودکار هسته **به‌صورت پیش‌فرض خاموش** است.
 - 📝 **لاگ‌ها:** دانلود، پاک‌کردن یا پاک‌شدن خودکار ابتدای هر ماه (پیش‌فرض خاموش).
@@ -48,9 +49,9 @@
 
 ```sh
 cd /tmp
-wget https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/infinixwrt-0.0.1-r1.apk https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/luci-app-infinixwrt-0.0.1-r1.apk https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/SHA256SUMS
+wget https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/infinixwrt-0.0.3-r1.apk https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/luci-app-infinixwrt-0.0.3-r1.apk https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/SHA256SUMS
 sha256sum -c SHA256SUMS --ignore-missing
-apk add --allow-untrusted ./infinixwrt-0.0.1-r1.apk ./luci-app-infinixwrt-0.0.1-r1.apk
+apk add --allow-untrusted ./infinixwrt-0.0.3-r1.apk ./luci-app-infinixwrt-0.0.3-r1.apk
 /etc/init.d/infinixwrt enable && /etc/init.d/infinixwrt start && /etc/init.d/rpcd restart
 ```
 
@@ -72,5 +73,9 @@ apk add --allow-untrusted ./infinixwrt-0.0.1-r1.apk ./luci-app-infinixwrt-0.0.1-
 - فعلاً فقط نسخهٔ x86_64 منتشر شده است. برای پردازنده‌های دیگر باید با OpenWrt SDK ساخت (راهنما را ببینید).
 
 همهٔ تب‌ها به سه زبان: [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md)
+
+## 🔤 فونت
+
+پنل فارسی از فونت [وزیرمتن](https://github.com/rastikerdar/vazirmatn) (مجوز SIL OFL 1.1) استفاده می‌کند که داخل بستهٔ پنل قرار دارد.
 
 </div>

@@ -49,8 +49,8 @@ ping -c 2 downloads.openwrt.org
 
 ```sh
 cd /tmp
-wget https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/infinixwrt-0.0.1-r1.apk
-wget https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/luci-app-infinixwrt-0.0.1-r1.apk
+wget https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/infinixwrt-0.0.3-r1.apk
+wget https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/luci-app-infinixwrt-0.0.3-r1.apk
 wget https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/SHA256SUMS
 sha256sum -c SHA256SUMS --ignore-missing
 ```
@@ -64,7 +64,7 @@ sha256sum -c SHA256SUMS --ignore-missing
 <div dir="ltr">
 
 ```sh
-scp -O infinixwrt-0.0.1-r1.apk luci-app-infinixwrt-0.0.1-r1.apk SHA256SUMS root@192.168.1.1:/tmp/
+scp -O infinixwrt-0.0.3-r1.apk luci-app-infinixwrt-0.0.3-r1.apk SHA256SUMS root@192.168.1.1:/tmp/
 ```
 
 </div>
@@ -76,7 +76,7 @@ scp -O infinixwrt-0.0.1-r1.apk luci-app-infinixwrt-0.0.1-r1.apk SHA256SUMS root@
 <div dir="ltr">
 
 ```sh
-apk add --allow-untrusted ./infinixwrt-0.0.1-r1.apk ./luci-app-infinixwrt-0.0.1-r1.apk
+apk add --allow-untrusted ./infinixwrt-0.0.3-r1.apk ./luci-app-infinixwrt-0.0.3-r1.apk
 /etc/init.d/infinixwrt enable
 /etc/init.d/infinixwrt start
 /etc/init.d/rpcd restart
