@@ -56,3 +56,18 @@ path, not a proxy node.
 Limits of this design: only TCP 80/443 with a readable host name (no QUIC/UDP, no other ports, no
 traffic without SNI/Host). No kill switch, no country bypass, no INFINIX WRT daemon or panel on RouterOS.
 The container image needs about 250 MB of RAM/disk room, so small routers cannot run it.
+
+## Setup scripts (experimental)
+
+`mikrotik/infinix-install.rsc` sets up the design above on RouterOS 7 in one step:
+veth + bridge for the container, masquerade, the Xray config (`infinix/config.json`), the container
+(image pulled to a RAM disk), and the two dst-nat rules for LAN TCP 80/443. `mikrotik/infinix-remove.rsc` undoes it.
+
+1. Install the `container` package and run `/system/device-mode/update container=yes`, then power-cycle.
+2. Upload both `.rsc` files, edit the LAN/WAN names at the top of the install file, then `/import infinix-install.rsc`.
+3. Edit `infinix/config.json` (replace the `freedom` outbound with your node), then restart the container.
+
+Tested on CHR 7.25.3: a fresh router, install (including a second run, so it is safe to repeat), container
+running with the mounted config, and remove (nat rules, container, bridge, veth and mounts gone).
+The default outbound is `freedom` (direct). Not tested: a real proxy node behind it, real hardware.
+The script touches NAT, a bridge and a container only; it never changes the router's own firewall filter rules.
