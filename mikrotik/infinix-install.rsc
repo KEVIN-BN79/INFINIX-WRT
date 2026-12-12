@@ -60,6 +60,16 @@
 }
 :if ([:len [/container/find comment="infinix" stopped]] > 0) do={ /container/start $cid }
 
+# --- guard: only the LAN may reach the container (it would be an open relay) ----
+:if ([:len [/ip/firewall/filter/find comment="infinix-guard"]] = 0) do={
+  :local first [/ip/firewall/filter/find]
+  :if ([:len $first] > 0) do={
+    /ip/firewall/filter/add chain=forward dst-address=172.31.77.2 in-interface=("!" . $lanIf) action=drop comment="infinix-guard" place-before=($first->0)
+  } else={
+    /ip/firewall/filter/add chain=forward dst-address=172.31.77.2 in-interface=("!" . $lanIf) action=drop comment="infinix-guard"
+  }
+}
+
 # --- redirect LAN web traffic ----------------------------------------------------
 :if ([:len [/ip/firewall/nat/find comment="infinix-443"]] = 0) do={
   /ip/firewall/nat/add chain=dstnat in-interface=$lanIf protocol=tcp dst-port=443 action=dst-nat to-addresses=172.31.77.2 to-ports=12443 comment="infinix-443"

@@ -1,5 +1,6 @@
 # Removes everything infinix-install.rsc created (the config file is kept).
 /ip/firewall/nat/remove [find comment~"^infinix"]
+/ip/firewall/filter/remove [find comment="infinix-guard"]
 :foreach c in=[/container/find comment="infinix"] do={
   :do { /container/stop $c } on-error={}
   :delay 5s

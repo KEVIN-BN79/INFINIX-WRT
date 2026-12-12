@@ -28,8 +28,9 @@ design cannot run there. The RouterOS design is:
 3. `/import infinix-install.rsc` (safe to run again).
 4. Edit `infinix/config.json`: replace the `freedom` (direct) outbound with your own node, then restart the container.
 
-Remove everything: `/import infinix-remove.rsc`. The script changes NAT, one bridge, one veth and one container only;
-it never touches your filter rules.
+Remove everything: `/import infinix-remove.rsc`. The script changes NAT, one bridge, one veth, one container and adds
+one firewall rule (`infinix-guard`) that drops traffic to the container from every interface except your LAN, so the
+container cannot become an open relay. It changes no other filter rule.
 
 ## Limits
 
