@@ -48,3 +48,32 @@ With the default `freedom` outbound this proves the redirect path, not a proxy n
 a real node, IPv6.
 
 If you run OpenWrt as a VM or on another device behind the MikroTik, use the OpenWrt guide for that machine instead.
+
+## Back up and reinstall RouterOS
+
+Before you reinstall RouterOS (or the whole router), save what you need **to your own computer**:
+
+```sh
+bash ix-backup.sh admin@192.168.88.1 ./my-backup      # IX_PORT=2222 if SSH is not on port 22
+```
+
+It stores an encrypted binary backup (the password is asked, remember it), a text export of the configuration, the
+INFINIX files (`config.json` holds your node secrets), the package and device-mode lists, and `SHA256SUMS`.
+Tested against a RouterOS CHR 7.25.3.
+
+**Real MikroTik hardware:** reinstall with MikroTik's Netinstall tool (download it from mikrotik.com), then restore
+with `/system/backup/load` (same model and version) or `/import ix-export.rsc`, install the `container` package again,
+switch container mode on, and run `infinix-install.rsc`. The scripts cannot do Netinstall for you.
+
+**A server (VPS) as RouterOS CHR:** `ix-reinstall-chr.sh` replaces the OS of a Debian/Ubuntu x86_64 server with
+RouterOS CHR 7.25.3. **It erases the whole disk.** Take a provider snapshot first.
+
+```sh
+sudo bash ix-reinstall-chr.sh --confirm-wipe /dev/vda --restore my-backup/ix-export.rsc
+```
+
+- `--confirm-wipe` must equal the detected system disk. `--restore` is optional: that script runs on first boot.
+- The image is checked against a pinned SHA-256. The admin password is random and printed once; telnet, ftp, plain
+  web, API and neighbour discovery are switched off. A free CHR is limited to 1 Mbps until you add a licence.
+- Tested in a VM with 128 MB of RAM: it booted, the disk grew to 1 GB, the empty password was rejected, the restore
+  script ran. The write to a real disk (the last step) was not tested.

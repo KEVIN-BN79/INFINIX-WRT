@@ -30,10 +30,38 @@ English | [فارسی](README.fa.md)
 | ![Subscribe](screenshots/en-03-subscribe.png) | ![Cores](screenshots/en-05-core-update.png) |
 | ![Logs](screenshots/en-06-logs.png) | ![Persian](screenshots/fa-01-basic-settings.png) |
 
+## Download
+
+All files are on the [latest release](https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest) with a `SHA256SUMS` list:
+
+| Mode | Files |
+|---|---|
+| OpenWrt | `infinixwrt-*.apk`, `luci-app-infinixwrt-*.apk` |
+| OpenWrt on a fresh server (replaces the OS) | `infinix-wrt-install.sh` |
+| MikroTik RouterOS (experimental) | `infinix-install.rsc`, `infinix-remove.rsc`, `ix-backup.sh`, `ix-reinstall-chr.sh` (or `infinix-mikrotik-*.zip`) |
+
 ## Install
 
 1. **OpenWrt** (full version): [English](docs/INSTALL.md) · [فارسی](docs/INSTALL.fa.md)
 2. **MikroTik RouterOS** (experimental, web traffic only): [English](docs/MIKROTIK.md) · [فارسی](docs/MIKROTIK.fa.md)
+
+Quick start on OpenWrt (SSH to the router):
+
+```sh
+cd /tmp
+wget https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/infinixwrt-0.0.1-r1.apk https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/luci-app-infinixwrt-0.0.1-r1.apk https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/SHA256SUMS
+sha256sum -c SHA256SUMS --ignore-missing
+apk add --allow-untrusted ./infinixwrt-0.0.1-r1.apk ./luci-app-infinixwrt-0.0.1-r1.apk
+/etc/init.d/infinixwrt enable && /etc/init.d/infinixwrt start && /etc/init.d/rpcd restart
+```
+
+## Hardware (tested in a VM, so CPU speed is not measured)
+
+| | OpenWrt | MikroTik container |
+|---|---|---|
+| RAM | **128 MB works** (daemon 5 MB + xray 29 MB, about 22 MB free). 64 MB ran out of memory at boot. | RouterOS CHR boots in 128 MB; the container needs about 250 MB |
+| Storage | about 11 MB for the packages, plus 30 to 80 MB per core (use a USB disk on small flash) | about 55 MB download, extracted in RAM |
+| CPU | x86_64 packages only so far | x86_64 CHR tested only |
 
 ## Limits you should know
 

@@ -20,10 +20,38 @@
 - **زبان‌ها:** English، فارسی، 中文.
 - سبک: دیمون حدود ۸ مگابایت رم مصرف می‌کند.
 
+## دانلود
+
+همهٔ فایل‌ها در [آخرین ریلیز](https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest) هستند و فایل `SHA256SUMS` دارند:
+
+| حالت | فایل‌ها |
+|---|---|
+| OpenWrt | `infinixwrt-*.apk` و `luci-app-infinixwrt-*.apk` |
+| OpenWrt روی سرور تازه (سیستم‌عامل را عوض می‌کند) | `infinix-wrt-install.sh` |
+| میکروتیک RouterOS (آزمایشی) | `infinix-install.rsc`، `infinix-remove.rsc`، `ix-backup.sh`، `ix-reinstall-chr.sh` (یا `infinix-mikrotik-*.zip`) |
+
 ## نصب
 
 1. **OpenWrt** (نسخهٔ کامل): [فارسی](docs/INSTALL.fa.md) · [English](docs/INSTALL.md)
 2. **میکروتیک RouterOS** (آزمایشی، فقط ترافیک وب): [فارسی](docs/MIKROTIK.fa.md) · [English](docs/MIKROTIK.md)
+
+شروع سریع روی OpenWrt (با SSH به روتر):
+
+```sh
+cd /tmp
+wget https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/infinixwrt-0.0.1-r1.apk https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/luci-app-infinixwrt-0.0.1-r1.apk https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/SHA256SUMS
+sha256sum -c SHA256SUMS --ignore-missing
+apk add --allow-untrusted ./infinixwrt-0.0.1-r1.apk ./luci-app-infinixwrt-0.0.1-r1.apk
+/etc/init.d/infinixwrt enable && /etc/init.d/infinixwrt start && /etc/init.d/rpcd restart
+```
+
+## سخت‌افزار (در ماشین مجازی تست شده؛ سرعت CPU اندازه‌گیری نشده)
+
+| | OpenWrt | کانتینر میکروتیک |
+|---|---|---|
+| رم | **۱۲۸ مگابایت کار می‌کند** (دیمون ۵ + xray ۲۹ مگابایت، حدود ۲۲ مگابایت آزاد). با ۶۴ مگابایت هنگام بوت حافظه تمام شد. | RouterOS CHR با ۱۲۸ مگابایت بوت می‌شود؛ کانتینر حدود ۲۵۰ مگابایت می‌خواهد |
+| فضا | حدود ۱۱ مگابایت برای بسته‌ها + ۳۰ تا ۸۰ مگابایت برای هر هسته (روی فلش کوچک از USB استفاده کنید) | حدود ۵۵ مگابایت دانلود، استخراج روی رم |
+| پردازنده | فعلاً فقط بستهٔ x86_64 | فقط x86_64 CHR تست شده |
 
 ## محدودیت‌ها
 

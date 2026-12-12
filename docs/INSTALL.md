@@ -2,6 +2,8 @@
 
 Tested on OpenWrt 25.12 (x86_64, `apk` package manager). You need SSH access to the router and internet on the router.
 
+**Hardware:** 128 MB of RAM works (tested: daemon 5 MB, xray 29 MB, about 22 MB free); 64 MB ran out of memory at boot. About 11 MB of flash for the packages, plus 30 to 80 MB per core (use a USB disk if flash is small). Only x86_64 packages are published.
+
 ## 1. Copy the packages
 
 The two files are in [`release/`](../release). Check them against `SHA256SUMS`, then copy them to the router:
