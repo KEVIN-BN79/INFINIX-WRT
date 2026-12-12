@@ -37,3 +37,22 @@ Steps that worked: `veth1` (172.17.0.2/24) on bridge `dockers` (172.17.0.1/24), 
 - **Not tested:** routing real LAN traffic through the container, and TProxy inside the container.
   RouterOS has no TProxy, so redirecting LAN traffic would need policy routing to the container
   (the container acting as a gateway) or a SOCKS/redirect design. INFINIX WRT's daemon was not run on RouterOS.
+
+### Update 3: LAN client through a RouterOS container (works for web traffic)
+
+Because RouterOS has no TProxy, the working design is **dst-nat + sniffing** (no TProxy needed):
+
+1. `dst-nat` TCP 443 from the LAN interface to the container (`172.17.0.2:12443`) and TCP 80 to `:12080`.
+2. Xray in the container has two `dokodemo-door` inbounds (target port 443 / 80) with `sniffing`
+   (`tls` / `http`). Xray learns the real host name from the TLS SNI / HTTP Host header and connects to it
+   itself (it resolved the name on its own; the client's IP was not needed).
+
+Test rig (QEMU): CHR (ether1 NAT to internet, ether2 LAN 192.168.88.1/24 with DHCP) and an OpenWrt VM as the LAN client.
+From the client, `curl https://example.com` and `http://example.com` both returned 200. The Xray log showed
+`accepted ... [redir443 >> direct]` / `[redir80 >> direct]` and `sniffed domain: example.com`, and the
+dst-nat counters counted the packets. The outbound was `freedom` (direct), so this proved the redirect
+path, not a proxy node.
+
+Limits of this design: only TCP 80/443 with a readable host name (no QUIC/UDP, no other ports, no
+traffic without SNI/Host). No kill switch, no country bypass, no INFINIX WRT daemon or panel on RouterOS.
+The container image needs about 250 MB of RAM/disk room, so small routers cannot run it.
