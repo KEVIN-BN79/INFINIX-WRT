@@ -1,0 +1,42 @@
+# INFINIX WRT
+
+A proxy control center for OpenWrt routers. A small Go daemon (`infinixwrtd`) does the work and a LuCI panel
+controls it. Every device on your LAN goes through your chosen node, with a kill switch so nothing leaks
+if the connection drops.
+
+English | [فارسی](README.fa.md)
+
+![Basic settings](screenshots/01-basic-settings.png)
+
+## Features
+
+- **Nodes**: add `vless://`, `vmess://`, `trojan://` and `ss://` links, or a subscription URL. Groups, rename, delete, delete all.
+- **Subscriptions**: add, update one or all. A failed update keeps your old nodes.
+- **Test and switch**: test all nodes, switch by hand, or let the panel switch automatically to your fallback node or the node with the lowest delay. Both are **off until an administrator turns them on**.
+- **Kill switch**: if the proxy stops, a node fails, or a switch is in progress, LAN traffic is dropped instead of leaving directly. The block is armed *before* every change. **Strict mode** keeps it armed after Stop and after a restart.
+- **Direct country**: send Iran or China addresses (and your local network) directly, everything else through the proxy.
+- **Live traffic**: upload and download speed and totals on the first page.
+- **Cores**: Xray and sing-box. Check for a new version, confirm, install, restart. Go back to any older version. Automatic core updates exist but are **off by default**.
+- **Logs**: download, clear, or clear automatically at the start of every month (off by default).
+- **Memory tools**: clear RAM cache and panel caches with one click.
+- **Languages**: English, فارسی, 中文.
+- Light: the daemon uses about 8 MB of RAM.
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Nodes](screenshots/02-node-list.png) | ![Auto switch](screenshots/04-auto-switch.png) |
+| ![Subscribe](screenshots/03-subscribe.png) | ![Cores](screenshots/05-core-update.png) |
+| ![Logs](screenshots/06-logs.png) | ![Persian](screenshots/07-basic-settings-persian.png) |
+
+## Install
+
+See [docs/INSTALL.md](docs/INSTALL.md) (OpenWrt) and [docs/MIKROTIK.md](docs/MIKROTIK.md) (RouterOS status).
+
+## Limits you should know
+
+- The direct country list is a static snapshot of that country's address ranges. Domains are not matched, only IP addresses.
+- The router's own traffic is not covered by the kill switch, only LAN clients.
+- Between router power-on and the daemon starting there is a short window with no protection.
+- Only an x86_64 build is published so far; other CPUs need a build with the OpenWrt SDK (see the install guide).
