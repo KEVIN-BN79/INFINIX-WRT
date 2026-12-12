@@ -13,8 +13,8 @@
 | **Git for Windows** | *Git Bash* می‌دهد؛ فقط برای اجرای فایل‌های `.sh` (مثل `ix-backup.sh`) روی ویندوز لازم است. | [git-scm.com](https://git-scm.com/download/win) |
 | **Rufus** و **7-Zip** | نوشتن ایمیج OpenWrt روی فلش در ویندوز (فقط اگر OpenWrt را روی یک PC نصب می‌کنید). | [Rufus](https://rufus.ie) · [7-Zip](https://www.7-zip.org/download.html) |
 | **ایمیج‌های OpenWrt** | سیستم‌عامل، اگر دستگاهتان هنوز OpenWrt ندارد (PC با x86_64 یا ماشین مجازی). | [downloads.openwrt.org (x86/64)](https://downloads.openwrt.org/releases/25.12.6/targets/x86/64/) · [شروع سریع](https://openwrt.org/docs/guide-quick-start/start) |
-| **Winbox** | برنامهٔ مدیریت خود میکروتیک (ویندوز). | [mikrotik.com/download](https://mikrotik.com/download) ← *WinBox* |
-| **Netinstall** | نصب مجدد RouterOS روی روتر میکروتیک (ویندوز). | [mikrotik.com/download](https://mikrotik.com/download) ← *Tools* · [راهنما](https://help.mikrotik.com/docs/spaces/ROS/pages/24805390/Netinstall) |
+| **Winbox** | برنامهٔ مدیریت خود میکروتیک (ویندوز). | [mikrotik.com/download](https://mikrotik.com/download) → *WinBox* |
+| **Netinstall** | نصب مجدد RouterOS روی روتر میکروتیک (ویندوز). | [mikrotik.com/download](https://mikrotik.com/download) → *Tools* · [راهنما](https://help.mikrotik.com/docs/spaces/ROS/pages/24805390/Netinstall) |
 | **بستهٔ RouterOS** | بستهٔ `container` برای میکروتیک (پردازندهٔ خود را انتخاب کنید: `x86` یا `arm64`). | [x86](https://download.mikrotik.com/routeros/7.25.3/container-7.25.3.npk) · [arm64](https://download.mikrotik.com/routeros/7.25.3/container-7.25.3-arm64.npk) |
 | **ایمیج RouterOS CHR** | RouterOS به‌صورت ماشین مجازی یا ایمیج سرور. | [chr-7.25.3.img.zip](https://download.mikrotik.com/routeros/7.25.3/chr-7.25.3.img.zip) |
 
@@ -34,7 +34,7 @@
 
 ## استفاده از Winbox (میکروتیک)
 
-1. کامپیوتر را به یکی از پورت‌های LAN روتر وصل کنید. Winbox را باز کنید، تب *Neighbors* را بزنید، روتر را انتخاب کنید و *Connect* بزنید (کاربر `admin`، روی روتر نو رمز خالی است؛ **فوراً رمز بگذارید**: *System ← Password*).
+1. کامپیوتر را به یکی از پورت‌های LAN روتر وصل کنید. Winbox را باز کنید، تب *Neighbors* را بزنید، روتر را انتخاب کنید و *Connect* بزنید (کاربر `admin`، روی روتر نو رمز خالی است؛ **فوراً رمز بگذارید**: *System → Password*).
 2. **فایل‌ها:** منوی *Files*؛ فایل را از ویندوز به همین پنجره بکشید تا آپلود شود.
 3. **دستورها:** منوی *New Terminal*؛ دستور را پیست کنید و Enter بزنید.
 

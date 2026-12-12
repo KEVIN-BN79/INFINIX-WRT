@@ -15,22 +15,22 @@
 
 ## 🧭 ۲. قبل از شروع
 
-1. اگر لازم است RouterOS را به 7.x ارتقا دهید (*System ← Packages ← Check for updates*).
-2. **برای `admin` رمز بگذارید** (*System ← Password*). روتر نو رمز ندارد.
-3. از روتر نسخهٔ پشتیبان بگیرید. سریع: در Winbox *Files ← Backup*، یا اسکریپت ما (پایین، «پشتیبان‌گیری»).
+1. اگر لازم است RouterOS را به 7.x ارتقا دهید (*System → Packages → Check for updates*).
+2. **برای `admin` رمز بگذارید** (*System → Password*). روتر نو رمز ندارد.
+3. از روتر نسخهٔ پشتیبان بگیرید. سریع: در Winbox *Files → Backup*، یا اسکریپت ما (پایین، «پشتیبان‌گیری»).
 4. ‏[Winbox](https://mikrotik.com/download) را روی کامپیوتر نصب کنید ([طرز استفاده](TOOLS.fa.md#استفاده-از-winbox-میکروتیک)).
 5. **اینترفیس LAN** (همان که دستگاه‌های شما استفاده می‌کنند، معمولاً `bridge` یا `ether2`) و **اینترفیس WAN** (اینترنت‌دار، معمولاً `ether1`) را در لیست *Interfaces* پیدا کنید و اسم‌ها را یادداشت کنید.
 
 ## 📦 ۳. نصب بستهٔ container
 
-1. در *System ← Resource* مقدار **Architecture** (`x86` یا `arm64`) و **Version** دقیق را ببینید.
+1. در *System → Resource* مقدار **Architecture** (`x86` یا `arm64`) و **Version** دقیق را ببینید.
 2. بستهٔ مناسب را از میکروتیک دانلود کنید (اگر نسخهٔ شما فرق دارد عددش را عوض کنید):
 ‏   [container، x86](https://download.mikrotik.com/routeros/7.25.3/container-7.25.3.npk) ·
 ‏   [container، arm64](https://download.mikrotik.com/routeros/7.25.3/container-7.25.3-arm64.npk) ·
-   نسخه‌ها و پردازنده‌های دیگر: [mikrotik.com/download](https://mikrotik.com/download) ← *Extra packages*.
+   نسخه‌ها و پردازنده‌های دیگر: [mikrotik.com/download](https://mikrotik.com/download) → *Extra packages*.
    **نسخهٔ بسته باید دقیقاً برابر نسخهٔ RouterOS شما باشد.**
 3. در Winbox منوی *Files* را باز کنید و فایل `.npk` را داخل پنجره بکشید.
-4. ‏*System ← Reboot*. بعد از ریبوت در *System ← Packages* باید **container** دیده شود.
+4. ‏*System → Reboot*. بعد از ریبوت در *System → Packages* باید **container** دیده شود.
 5. ‏container mode را روشن کنید. در *New Terminal* بنویسید:
 
    ```
@@ -79,7 +79,7 @@
    ```
 
    دو بخش `inbounds` را دست نزنید. بقیهٔ انواع نود در مستندات Xray است: [xtls.github.io](https://xtls.github.io/en/config/outbounds/).
-3. کانتینر را ری‌استارت کنید: منوی *Container* ← `xray` را انتخاب کنید ← *Stop* و بعد *Start*.
+3. کانتینر را ری‌استارت کنید: منوی *Container* → `xray` را انتخاب کنید ← *Stop* و بعد *Start*.
 4. روی یک دستگاه LAN سایت «IP من چیست» را باز کنید: باید کشور نود را نشان دهد.
 
 ‏`config.json` اطلاعات محرمانهٔ نود شماست؛ آن را به کسی ندهید.
@@ -99,7 +99,7 @@ bash ix-backup.sh admin@192.168.88.1 ./my-backup
 برای رمزنگاری بکاپ رمزی می‌پرسد (حفظش کنید) و بکاپ، تنظیمات خروجی‌گرفته‌شده و فایل‌های INFINIX را در پوشهٔ `my-backup` ذخیره می‌کند.
 
 **نصب مجدد RouterOS:**
-- *روتر میکروتیک:* از [Netinstall](https://help.mikrotik.com/docs/spaces/ROS/pages/24805390/Netinstall) استفاده کنید (از [mikrotik.com/download](https://mikrotik.com/download) ← *Tools* دانلود کنید). بعد با `/import ix-export.rsc` یا `/system/backup/load` (همان مدل و نسخه) برگردانید و مرحله ۳ و ۴ را دوباره انجام دهید.
+- *روتر میکروتیک:* از [Netinstall](https://help.mikrotik.com/docs/spaces/ROS/pages/24805390/Netinstall) استفاده کنید (از [mikrotik.com/download](https://mikrotik.com/download) → *Tools* دانلود کنید). بعد با `/import ix-export.rsc` یا `/system/backup/load` (همان مدل و نسخه) برگردانید و مرحله ۳ و ۴ را دوباره انجام دهید.
 - *سرور اجاره‌ای (VPS) به‌عنوان RouterOS CHR:* [ix-reinstall-chr.sh](https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/ix-reinstall-chr.sh) را دانلود کنید. **کل دیسک پاک می‌شود**: اول اسنپ‌شات بگیرید.
 
   ```sh

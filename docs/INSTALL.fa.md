@@ -38,7 +38,7 @@ apk add --allow-untrusted /tmp/infinixwrt-0.0.1-r1.apk /tmp/luci-app-infinixwrt-
 
 ‏`--allow-untrusted` لازم است چون بسته‌ها امضای پروژهٔ OpenWrt را ندارند. وابستگی‌ها (`kmod-nft-tproxy`، `ip-full`، `curl`) از مخزن OpenWrt نصب می‌شوند.
 
-دوباره وارد LuCI شوید. **Services ← INFINIX WRT** با شش تب ظاهر می‌شود.
+دوباره وارد LuCI شوید. **Services → INFINIX WRT** با شش تب ظاهر می‌شود.
 
 ## 🎯 ۳. اولین استفاده
 
