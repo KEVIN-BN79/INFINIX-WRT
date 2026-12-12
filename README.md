@@ -32,7 +32,8 @@ English | [فارسی](README.fa.md)
 
 ## Install
 
-See [docs/INSTALL.md](docs/INSTALL.md) (OpenWrt) and [docs/MIKROTIK.md](docs/MIKROTIK.md) (RouterOS status).
+1. **OpenWrt** (full version): [English](docs/INSTALL.md) · [فارسی](docs/INSTALL.fa.md)
+2. **MikroTik RouterOS** (experimental, web traffic only): [English](docs/MIKROTIK.md) · [فارسی](docs/MIKROTIK.fa.md)
 
 ## Limits you should know
 

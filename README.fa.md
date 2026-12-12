@@ -22,7 +22,8 @@
 
 ## نصب
 
-[راهنمای نصب](docs/INSTALL.md) و [وضعیت MikroTik](docs/MIKROTIK.md) را ببینید.
+1. **OpenWrt** (نسخهٔ کامل): [فارسی](docs/INSTALL.fa.md) · [English](docs/INSTALL.md)
+2. **میکروتیک RouterOS** (آزمایشی، فقط ترافیک وب): [فارسی](docs/MIKROTIK.fa.md) · [English](docs/MIKROTIK.md)
 
 ## محدودیت‌ها
 
