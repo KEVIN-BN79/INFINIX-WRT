@@ -6,7 +6,7 @@ if the connection drops.
 
 English | [فارسی](README.fa.md)
 
-![Basic settings](screenshots/01-basic-settings.png)
+![Basic settings](screenshots/en-01-basic-settings.png)
 
 ## Features
 
@@ -26,9 +26,9 @@ English | [فارسی](README.fa.md)
 
 | | |
 |---|---|
-| ![Nodes](screenshots/02-node-list.png) | ![Auto switch](screenshots/04-auto-switch.png) |
-| ![Subscribe](screenshots/03-subscribe.png) | ![Cores](screenshots/05-core-update.png) |
-| ![Logs](screenshots/06-logs.png) | ![Persian](screenshots/07-basic-settings-persian.png) |
+| ![Nodes](screenshots/en-02-node-list.png) | ![Auto switch](screenshots/en-04-auto-switch.png) |
+| ![Subscribe](screenshots/en-03-subscribe.png) | ![Cores](screenshots/en-05-core-update.png) |
+| ![Logs](screenshots/en-06-logs.png) | ![Persian](screenshots/fa-01-basic-settings.png) |
 
 ## Install
 
@@ -41,3 +41,5 @@ English | [فارسی](README.fa.md)
 - The router's own traffic is not covered by the kill switch, only LAN clients.
 - Between router power-on and the daemon starting there is a short window with no protection.
 - Only an x86_64 build is published so far; other CPUs need a build with the OpenWrt SDK (see the install guide).
+
+All tabs in all three languages: [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md)
