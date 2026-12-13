@@ -21,10 +21,10 @@ OWRT_VER=25.12.6
 OWRT_BASE="https://downloads.openwrt.org/releases/${OWRT_VER}/targets/x86/64"
 REL_BASE="https://raw.githubusercontent.com/KEVIN-BN79/INFINIX-WRT/main/release"
 # Pinned hashes: the downloaded packages must match exactly.
-APK_DAEMON="infinixwrt-0.0.3-r1.apk"
-SHA_DAEMON="4da628a90ceeb62eaad09c2e5ff3b9d408f1d9814189e3da0c37ee1defedfc54"
-APK_LUCI="luci-app-infinixwrt-0.0.3-r1.apk"
-SHA_LUCI="b188559dbaec2e8f57898cdda070bed884279fe90349b44634c99f878c8c7e9d"
+APK_DAEMON="infinixwrt-0.0.4-r1.apk"
+SHA_DAEMON="b71db6c1fe0b5470204ec18437f32367d77a11d248e1ea540ea5e1fbf0e0a9de"
+APK_LUCI="luci-app-infinixwrt-0.0.4-r1.apk"
+SHA_LUCI="4f160b8d26d4f76431a5c97067df0bbe25a22d0b0229bb558c2d84c38ad0612f"
 
 DOMAIN="" EMAIL="" CONFIRM="" PKGDIR="" IMAGE_ONLY=""
 while [ $# -gt 0 ]; do

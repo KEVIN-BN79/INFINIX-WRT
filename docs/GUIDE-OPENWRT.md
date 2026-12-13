@@ -39,8 +39,8 @@ You must see replies. If not, fix the router's internet first (*Network → Inte
 
 ```sh
 cd /tmp
-wget https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/infinixwrt-0.0.3-r1.apk
-wget https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/luci-app-infinixwrt-0.0.3-r1.apk
+wget https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/infinixwrt-0.0.4-r1.apk
+wget https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/luci-app-infinixwrt-0.0.4-r1.apk
 wget https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/SHA256SUMS
 sha256sum -c SHA256SUMS --ignore-missing
 ```
@@ -52,7 +52,7 @@ download the three files from the [release page](https://github.com/KEVIN-BN79/I
 works for you), then copy them to the router. In PowerShell, in the folder that holds the files:
 
 ```sh
-scp -O infinixwrt-0.0.3-r1.apk luci-app-infinixwrt-0.0.3-r1.apk SHA256SUMS root@192.168.1.1:/tmp/
+scp -O infinixwrt-0.0.4-r1.apk luci-app-infinixwrt-0.0.4-r1.apk SHA256SUMS root@192.168.1.1:/tmp/
 ```
 
 (or drag them into `/tmp` with [WinSCP](TOOLS.md)). Then continue with `cd /tmp` and the `sha256sum` line above.
@@ -61,7 +61,7 @@ If `wget` says it cannot do HTTPS, run `apk add ca-bundle` first.
 **4️⃣ Install:**
 
 ```sh
-apk add --allow-untrusted ./infinixwrt-0.0.3-r1.apk ./luci-app-infinixwrt-0.0.3-r1.apk
+apk add --allow-untrusted ./infinixwrt-0.0.4-r1.apk ./luci-app-infinixwrt-0.0.4-r1.apk
 /etc/init.d/infinixwrt enable
 /etc/init.d/infinixwrt start
 /etc/init.d/rpcd restart

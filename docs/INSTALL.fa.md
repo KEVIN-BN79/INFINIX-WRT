@@ -16,7 +16,7 @@
 
 ```sh
 sha256sum -c SHA256SUMS
-scp infinixwrt-0.0.3-r1.apk luci-app-infinixwrt-0.0.3-r1.apk root@192.168.1.1:/tmp/
+scp infinixwrt-0.0.4-r1.apk luci-app-infinixwrt-0.0.4-r1.apk root@192.168.1.1:/tmp/
 ```
 
 </div>
@@ -28,7 +28,7 @@ scp infinixwrt-0.0.3-r1.apk luci-app-infinixwrt-0.0.3-r1.apk root@192.168.1.1:/t
 <div dir="ltr">
 
 ```sh
-apk add --allow-untrusted /tmp/infinixwrt-0.0.3-r1.apk /tmp/luci-app-infinixwrt-0.0.3-r1.apk
+apk add --allow-untrusted /tmp/infinixwrt-0.0.4-r1.apk /tmp/luci-app-infinixwrt-0.0.4-r1.apk
 /etc/init.d/infinixwrt enable
 /etc/init.d/infinixwrt start
 /etc/init.d/rpcd restart

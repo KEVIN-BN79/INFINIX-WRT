@@ -55,9 +55,9 @@ Reference: [INSTALL.md](docs/INSTALL.md), [MIKROTIK.md](docs/MIKROTIK.md).
 
 ```sh
 cd /tmp
-wget https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/infinixwrt-0.0.3-r1.apk https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/luci-app-infinixwrt-0.0.3-r1.apk https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/SHA256SUMS
+wget https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/infinixwrt-0.0.4-r1.apk https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/luci-app-infinixwrt-0.0.4-r1.apk https://github.com/KEVIN-BN79/INFINIX-WRT/releases/latest/download/SHA256SUMS
 sha256sum -c SHA256SUMS --ignore-missing
-apk add --allow-untrusted ./infinixwrt-0.0.3-r1.apk ./luci-app-infinixwrt-0.0.3-r1.apk
+apk add --allow-untrusted ./infinixwrt-0.0.4-r1.apk ./luci-app-infinixwrt-0.0.4-r1.apk
 /etc/init.d/infinixwrt enable && /etc/init.d/infinixwrt start && /etc/init.d/rpcd restart
 ```
 
