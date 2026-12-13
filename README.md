@@ -47,7 +47,8 @@ Pick the guide for your case. Each one lists every download, every tool and ever
 
 1. **OpenWrt** (full version): [step-by-step guide](docs/GUIDE-OPENWRT.md) · [فارسی](docs/GUIDE-OPENWRT.fa.md)
 2. **MikroTik RouterOS** (experimental, web traffic only): [step-by-step guide](docs/GUIDE-MIKROTIK.md) · [فارسی](docs/GUIDE-MIKROTIK.fa.md)
-3. Programs you may need (SSH client, Winbox, Netinstall, Rufus, ...) with download links: [docs/TOOLS.md](docs/TOOLS.md) · [فارسی](docs/TOOLS.fa.md)
+3. What was tested and what was not (no real router yet): [docs/TESTED.md](docs/TESTED.md) · [فارسی](docs/TESTED.fa.md)
+4. Programs you may need (SSH client, Winbox, Netinstall, Rufus, ...) with download links: [docs/TOOLS.md](docs/TOOLS.md) · [فارسی](docs/TOOLS.fa.md)
 
 Reference: [INSTALL.md](docs/INSTALL.md), [MIKROTIK.md](docs/MIKROTIK.md).
 

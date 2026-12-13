@@ -39,7 +39,8 @@
 
 1. ‏**OpenWrt** (نسخهٔ کامل): [راهنمای قدم‌به‌قدم](docs/GUIDE-OPENWRT.fa.md) · [English](docs/GUIDE-OPENWRT.md)
 2. **میکروتیک RouterOS** (آزمایشی، فقط ترافیک وب): [راهنمای قدم‌به‌قدم](docs/GUIDE-MIKROTIK.fa.md) · [English](docs/GUIDE-MIKROTIK.md)
-3. برنامه‌هایی که ممکن است لازم شوند (SSH، Winbox، Netinstall، Rufus، ...) با لینک دانلود: [docs/TOOLS.fa.md](docs/TOOLS.fa.md) · [English](docs/TOOLS.md)
+3. چه چیزهایی تست شده و چه چیزهایی نه (هنوز روی روتر واقعی تست نشده): [docs/TESTED.fa.md](docs/TESTED.fa.md) · [English](docs/TESTED.md)
+4. برنامه‌هایی که ممکن است لازم شوند (SSH، Winbox، Netinstall، Rufus، ...) با لینک دانلود: [docs/TOOLS.fa.md](docs/TOOLS.fa.md) · [English](docs/TOOLS.md)
 
 مرجع: [INSTALL.fa.md](docs/INSTALL.fa.md)، [MIKROTIK.fa.md](docs/MIKROTIK.fa.md).
 
